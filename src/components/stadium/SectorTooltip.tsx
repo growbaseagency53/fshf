@@ -1,9 +1,11 @@
 import { useMemo } from 'react'
 import { getSector, sectorAvailableCount, sectorCapacity, STAND_LABELS } from '../../data/stadiumLayout'
 import { formatPrice } from '../../utils/format'
+import { useT } from '../../utils/i18n'
 import type { HoverInfo } from '../../three/StadiumScene'
 
 export function SectorTooltip({ hover }: { hover: HoverInfo | null }) {
+  const t = useT()
   const info = useMemo(() => {
     if (!hover) return null
     const sector = getSector(hover.id)
@@ -36,7 +38,7 @@ export function SectorTooltip({ hover }: { hover: HoverInfo | null }) {
       <div className="mt-2 flex items-center justify-between text-sm">
         <span className="font-semibold text-gold">{formatPrice(info.sector.price)}</span>
         <span className="text-xs text-mist">
-          {info.available}/{info.capacity} free
+          {info.available}/{info.capacity} {t('freeSuffix')}
         </span>
       </div>
       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">

@@ -8,8 +8,10 @@ import { formatPrice, cartTotal } from '../../utils/format'
 import { Button } from '../ui/Button'
 import { IconCheck, IconDownload } from '../ui/Icons'
 import { Logo } from '../ui/Logo'
+import { useT } from '../../utils/i18n'
 
 export function ConfirmationPanel() {
+  const t = useT()
   const orderId = useTicketStore((s) => s.orderId)
   const selectedSeats = useTicketStore((s) => s.selectedSeats)
   const customer = useTicketStore((s) => s.customer)
@@ -39,8 +41,8 @@ export function ConfirmationPanel() {
           <IconCheck className="h-8 w-8 text-white" strokeWidth={3} />
         </motion.div>
 
-        <h2 className="text-center font-display text-2xl font-semibold text-cloud">You're going to the match!</h2>
-        <p className="mt-1 text-center text-sm text-mist">A confirmation was sent to {customer.email || 'your email'}.</p>
+        <h2 className="text-center font-display text-2xl font-semibold text-cloud">{t('confirmTitle')}</h2>
+        <p className="mt-1 text-center text-sm text-mist">{t('confirmSentTo')} {customer.email || t('yourEmail')}.</p>
 
         <div className="ticket-print relative mt-6 overflow-hidden rounded-3xl glass-panel">
           <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand/20 blur-3xl" />
@@ -52,7 +54,7 @@ export function ConfirmationPanel() {
                 <div className="text-[11px] text-mist">{match.date} · {match.kickoff}</div>
               </div>
             </div>
-            <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold text-emerald-300">CONFIRMED</span>
+            <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold text-emerald-300">{t('confirmedBadge')}</span>
           </div>
 
           <div className="p-5">
@@ -67,7 +69,7 @@ export function ConfirmationPanel() {
                   <div key={seat.key} className="flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5 text-sm">
                     <span className="flex items-center gap-2">
                       <span className="h-2 w-2 rounded-full" style={{ background: sector?.color }} />
-                      Sector {seat.sectorId} · Row {seat.row} · Seat {seat.seat}
+                      {t('sectorWord')} {seat.sectorId} · {t('rowWord')} {seat.row} · {t('seatWord')} {seat.seat}
                     </span>
                     <span className="text-mist">{formatPrice(seat.price)}</span>
                   </div>
@@ -77,10 +79,10 @@ export function ConfirmationPanel() {
 
             <div className="my-5 flex items-center gap-4 border-t border-dashed border-white/15 pt-5">
               <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-white p-2">
-                {qr && <img src={qr} alt="Ticket QR code" className="h-full w-full" />}
+                {qr && <img src={qr} alt={t('qrAlt')} className="h-full w-full" />}
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-wide text-mist">Order reference</div>
+                <div className="text-[11px] uppercase tracking-wide text-mist">{t('orderReference')}</div>
                 <div className="font-display text-xl font-semibold tracking-wider text-gold">{orderId}</div>
                 <div className="mt-1 text-sm text-mist">
                   {customer.firstName} {customer.lastName}
@@ -89,7 +91,7 @@ export function ConfirmationPanel() {
             </div>
 
             <div className="flex items-center justify-between border-t border-white/10 pt-4 text-sm">
-              <span className="text-mist">Total paid</span>
+              <span className="text-mist">{t('totalPaid')}</span>
               <span className="font-display text-xl font-semibold text-cloud">{formatPrice(cartTotal(selectedSeats))}</span>
             </div>
           </div>
@@ -97,10 +99,10 @@ export function ConfirmationPanel() {
 
         <div className="mt-6 flex gap-3">
           <Button variant="subtle" className="flex-1" onClick={() => window.print()} icon={<IconDownload className="h-4 w-4" />}>
-            Save ticket
+            {t('saveTicket')}
           </Button>
           <Button variant="primary" className="flex-1" onClick={reset}>
-            Book another
+            {t('bookAnother')}
           </Button>
         </div>
       </div>

@@ -53,21 +53,21 @@ export function SeatMapPanel() {
               <span className="h-3 w-3 rounded-full" style={{ background: sector.color }} />
               <h2 className="font-display text-2xl font-semibold tracking-wide text-cloud">{sector.id}</h2>
             </div>
-            <p className="text-xs text-mist">{STAND_LABELS[sector.stand]} · {formatPrice(sector.price)} / seat</p>
+            <p className="text-xs text-mist">{STAND_LABELS[sector.stand]} · {formatPrice(sector.price)} {t('perSeat')}</p>
           </div>
 
           <div className="flex shrink-0 gap-1.5">
             <button
               onClick={() => setZoom((z) => Math.max(0.7, +(z - 0.15).toFixed(2)))}
               className="rounded-lg bg-white/5 p-2 text-mist transition hover:bg-white/10 hover:text-cloud"
-              aria-label="Zoom out"
+              aria-label={t('ariaZoomOut')}
             >
               <IconZoomOut className="h-4 w-4" />
             </button>
             <button
               onClick={() => setZoom((z) => Math.min(1.5, +(z + 0.15).toFixed(2)))}
               className="rounded-lg bg-white/5 p-2 text-mist transition hover:bg-white/10 hover:text-cloud"
-              aria-label="Zoom in"
+              aria-label={t('ariaZoomIn')}
             >
               <IconZoomIn className="h-4 w-4" />
             </button>
@@ -76,14 +76,14 @@ export function SeatMapPanel() {
 
         {/* Legend */}
         <div className="flex flex-wrap items-center gap-4 border-b border-white/10 px-4 py-2.5 text-[11px] text-mist sm:px-5">
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[4px] border" style={{ borderColor: `${sector.color}80` }} /> Available</span>
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[4px]" style={{ background: sector.color }} /> Selected</span>
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[4px] bg-white/10" /> Sold</span>
+          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[4px] border" style={{ borderColor: `${sector.color}80` }} /> {t('legendAvailable')}</span>
+          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[4px]" style={{ background: sector.color }} /> {t('legendSelected')}</span>
+          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[4px] bg-white/10" /> {t('legendSold')}</span>
         </div>
 
         {/* Pitch indicator */}
         <div className="mx-4 mt-3 flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-pitch/0 via-pitch/25 to-pitch/0 py-1.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-emerald-300/80 sm:mx-5">
-          ▾ Pitch side ▾
+          ▾ {t('pitchSide')} ▾
         </div>
 
         {/* Seat grid */}
@@ -125,7 +125,11 @@ export function SeatMapPanel() {
 
         {/* Footer */}
         <div className="border-t border-white/10 p-4 sm:p-5">
-          {atMax && <p className="mb-2 text-center text-[11px] text-gold">Maximum {MAX_SEATS_PER_ORDER} seats per order</p>}
+          {atMax && (
+            <p className="mb-2 text-center text-[11px] text-gold">
+              {t('maxSeatsLabel')} {MAX_SEATS_PER_ORDER} {t('seatsPerOrder')}
+            </p>
+          )}
           <div className="mb-3 flex items-center justify-between text-sm">
             <span className="text-mist">
               {selectedSeats.length} {t('seatsSelected')}

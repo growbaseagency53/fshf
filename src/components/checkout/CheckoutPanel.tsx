@@ -6,6 +6,7 @@ import { getSector } from '../../data/stadiumLayout'
 import { Button } from '../ui/Button'
 import { IconChevronLeft, IconMail, IconPhone, IconUser } from '../ui/Icons'
 import { formatPrice, cartTotal } from '../../utils/format'
+import { useT } from '../../utils/i18n'
 
 function Field({
   label,
@@ -35,6 +36,7 @@ export function CheckoutPanel() {
   const goTo = useTicketStore((s) => s.goTo)
   const [submitting, setSubmitting] = useState(false)
   const [agreed, setAgreed] = useState(false)
+  const t = useT()
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -52,31 +54,31 @@ export function CheckoutPanel() {
     >
       <div className="w-full max-w-4xl">
         <button onClick={() => goTo('seats')} className="mb-4 inline-flex items-center gap-1 text-xs font-medium text-mist hover:text-cloud">
-          <IconChevronLeft className="h-3.5 w-3.5" /> Back to seats
+          <IconChevronLeft className="h-3.5 w-3.5" /> {t('backToSeats')}
         </button>
 
         <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
           <form onSubmit={handleSubmit} className="scroll-thin max-h-[82vh] overflow-auto rounded-3xl glass-panel p-6 sm:p-8">
-            <h2 className="font-display text-2xl font-semibold text-cloud">Your details</h2>
-            <p className="mt-1 text-sm text-mist">Tickets are issued to the name below and sent to your email.</p>
+            <h2 className="font-display text-2xl font-semibold text-cloud">{t('checkoutTitle')}</h2>
+            <p className="mt-1 text-sm text-mist">{t('checkoutSub')}</p>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <Field
-                label="First name"
+                label={t('fieldFirstName')}
                 icon={<IconUser className="h-4 w-4" />}
                 placeholder="Arben"
                 value={customer.firstName}
                 onChange={(e) => setCustomer({ firstName: e.target.value })}
               />
               <Field
-                label="Last name"
+                label={t('fieldLastName')}
                 icon={<IconUser className="h-4 w-4" />}
                 placeholder="Krasniqi"
                 value={customer.lastName}
                 onChange={(e) => setCustomer({ lastName: e.target.value })}
               />
               <Field
-                label="Email"
+                label={t('fieldEmail')}
                 icon={<IconMail className="h-4 w-4" />}
                 type="email"
                 placeholder="you@example.com"
@@ -84,7 +86,7 @@ export function CheckoutPanel() {
                 onChange={(e) => setCustomer({ email: e.target.value })}
               />
               <Field
-                label="Phone"
+                label={t('fieldPhone')}
                 icon={<IconPhone className="h-4 w-4" />}
                 type="tel"
                 placeholder="+355 69 000 0000"
@@ -100,17 +102,17 @@ export function CheckoutPanel() {
                 onChange={(e) => setAgreed(e.target.checked)}
                 className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
               />
-              I agree to the stadium entry policy and accept that tickets are non-refundable.
+              {t('agreeText')}
             </label>
 
             <Button type="submit" className="mt-6 w-full" disabled={!agreed || selectedSeats.length === 0} variant="primary">
-              {submitting ? 'Processing payment…' : `Confirm & Pay · ${formatPrice(cartTotal(selectedSeats))}`}
+              {submitting ? t('processingPayment') : `${t('payNow')} · ${formatPrice(cartTotal(selectedSeats))}`}
             </Button>
-            <p className="mt-3 text-center text-[11px] text-mist/70">Demo checkout — no real payment is processed.</p>
+            <p className="mt-3 text-center text-[11px] text-mist/70">{t('demoNotice')}</p>
           </form>
 
           <aside className="scroll-thin max-h-[82vh] overflow-auto rounded-3xl glass-panel p-6">
-            <h3 className="font-display text-lg font-semibold text-cloud">Order summary</h3>
+            <h3 className="font-display text-lg font-semibold text-cloud">{t('orderSummary')}</h3>
             <ul className="mt-4 flex flex-col gap-2.5">
               {selectedSeats.map((seat) => {
                 const sector = getSector(seat.sectorId)
@@ -126,7 +128,7 @@ export function CheckoutPanel() {
               })}
             </ul>
             <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-              <span className="text-sm text-mist">Total</span>
+              <span className="text-sm text-mist">{t('total')}</span>
               <span className="font-display text-2xl font-semibold text-gold">{formatPrice(cartTotal(selectedSeats))}</span>
             </div>
           </aside>

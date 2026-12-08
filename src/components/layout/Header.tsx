@@ -3,6 +3,7 @@ import { useTicketStore } from '../../store/useTicketStore'
 import { Logo } from '../ui/Logo'
 import { IconCart, IconGlobe } from '../ui/Icons'
 import { cartTotal } from '../../utils/format'
+import { useT } from '../../utils/i18n'
 
 export function Header() {
   const language = useTicketStore((s) => s.language)
@@ -11,6 +12,7 @@ export function Header() {
   const setCartOpen = useTicketStore((s) => s.setCartOpen)
   const step = useTicketStore((s) => s.step)
   const reset = useTicketStore((s) => s.reset)
+  const t = useT()
 
   const count = selectedSeats.length
   const showCart = step === 'stadium' || step === 'seats'
@@ -24,7 +26,7 @@ export function Header() {
         <Logo className="h-9 w-8 shrink-0" />
         <span className="hidden sm:block leading-tight">
           <span className="block font-display text-sm font-semibold tracking-wide text-cloud">AIR ALBANIA STADIUM</span>
-          <span className="block text-[11px] uppercase tracking-[0.2em] text-mist">Official Ticketing</span>
+          <span className="block text-[11px] uppercase tracking-[0.2em] text-mist">{t('heroKicker')}</span>
         </span>
       </button>
 
@@ -49,7 +51,7 @@ export function Header() {
           <button
             onClick={() => setCartOpen(true)}
             className="relative rounded-full glass-panel p-3 transition hover:bg-white/10"
-            aria-label="Open cart"
+            aria-label={t('ariaOpenCart')}
           >
             <IconCart className="h-[18px] w-[18px]" />
             {count > 0 && (

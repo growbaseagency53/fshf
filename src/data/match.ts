@@ -1,5 +1,5 @@
 export const match = {
-  competition: 'UEFA Conference League — Qualifying Round',
+  competition: 'UEFA Conference League — League Phase, Matchday 5',
   home: 'KF Egnatia',
   away: 'FK Kauno Žalgiris',
   homeShort: 'EGN',

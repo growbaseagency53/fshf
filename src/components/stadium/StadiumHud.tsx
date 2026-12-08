@@ -4,15 +4,15 @@ import { Button } from '../ui/Button'
 import { IconChevronLeft } from '../ui/Icons'
 import { useT } from '../../utils/i18n'
 
-const LEGEND = [
-  { label: 'East & Curves', price: '248 Lekë', color: '#60a5fa' },
-  { label: 'Main Stand', price: '4,121 – 12,359 Lekë', color: '#f97316' },
-  { label: 'VIP Suites', price: 'from 1,048 Lekë', color: '#22c55e' },
-]
-
 export function StadiumHud() {
   const goTo = useTicketStore((s) => s.goTo)
   const t = useT()
+
+  const LEGEND = [
+    { label: t('standEastCurves'), price: '248 Lekë', color: '#60a5fa' },
+    { label: t('standMain'), price: '4,121 – 12,359 Lekë', color: '#f97316' },
+    { label: t('standVip'), price: `${t('from')} 1,048 Lekë`, color: '#22c55e' },
+  ]
 
   return (
     <>
@@ -42,7 +42,7 @@ export function StadiumHud() {
         className="pointer-events-none absolute bottom-6 left-4 z-20 hidden flex-col gap-2 sm:flex sm:left-6"
       >
         <div className="rounded-2xl glass-panel p-3">
-          <div className="mb-1.5 px-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">Price guide</div>
+          <div className="mb-1.5 px-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">{t('priceGuide')}</div>
           {LEGEND.map((l) => (
             <div key={l.label} className="flex items-center gap-2 px-1 py-1 text-xs">
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: l.color }} />

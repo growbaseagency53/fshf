@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import clsx from 'clsx'
 import { IconCheck } from '../ui/Icons'
+import { useT } from '../../utils/i18n'
 
 interface SeatButtonProps {
   seat: number
@@ -11,12 +12,13 @@ interface SeatButtonProps {
 }
 
 function SeatButtonImpl({ seat, status, color, disabled, onToggle }: SeatButtonProps) {
+  const t = useT()
   return (
     <button
       type="button"
       disabled={status === 'sold' || disabled}
       onClick={onToggle}
-      title={`Seat ${seat}`}
+      title={`${t('seatWord')} ${seat}`}
       style={
         status === 'selected'
           ? { background: color, borderColor: color }
