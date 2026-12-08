@@ -30,9 +30,9 @@ export function StadiumHud() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
-        className="pointer-events-none absolute inset-x-0 top-24 z-20 flex justify-center sm:top-28"
+        className="pointer-events-none absolute inset-x-0 top-40 z-20 flex justify-center px-4 sm:top-28"
       >
-        <span className="rounded-full glass-panel px-4 py-2 text-xs font-medium tracking-wide text-mist">{t('stadiumHint')}</span>
+        <span className="max-w-full rounded-full glass-panel px-4 py-2 text-center text-[11px] font-medium tracking-wide text-mist sm:text-xs">{t('stadiumHint')}</span>
       </motion.div>
 
       <motion.div

@@ -28,7 +28,8 @@ export function SeatMapPanel() {
 
   if (!sector) return null
 
-  const seatSize = Math.round(24 * zoom)
+  const seatBase = window.innerWidth < 480 ? 19 : 24
+  const seatSize = Math.round(seatBase * zoom)
   const rowColWidth = Math.round(22 * Math.max(0.85, zoom * 0.85))
   const atMax = selectedSeats.length >= MAX_SEATS_PER_ORDER
 
