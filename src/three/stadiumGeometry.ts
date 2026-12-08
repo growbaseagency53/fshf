@@ -49,8 +49,13 @@ function buildRibbon(
 }
 
 function pitchMarkingsTexture(): THREE.Texture {
-  const w = 1024
-  const h = Math.round((w * (PITCH.halfWidth * 2)) / (PITCH.halfLength * 2))
+  // Canvas is portrait (taller than wide), matching the pitch mesh's own
+  // local proportions: width = PITCH.halfWidth*2 (touchlines), height =
+  // PITCH.halfLength*2 (goal line to goal line). Goal-line markings sit at
+  // the top/bottom (height) edges so they land on the stadium's curved
+  // north/south ends, not its long east/west straights.
+  const h = 1024
+  const w = Math.round((h * (PITCH.halfWidth * 2)) / (PITCH.halfLength * 2))
   const canvas = document.createElement('canvas')
   canvas.width = w
   canvas.height = h
@@ -60,7 +65,7 @@ function pitchMarkingsTexture(): THREE.Texture {
   const stripes = 14
   for (let i = 0; i < stripes; i++) {
     ctx.fillStyle = i % 2 === 0 ? '#1c7a3d' : '#1a7238'
-    ctx.fillRect((i * w) / stripes, 0, w / stripes, h)
+    ctx.fillRect(0, (i * h) / stripes, w, h / stripes)
   }
 
   ctx.strokeStyle = 'rgba(255,255,255,0.92)'
@@ -68,28 +73,29 @@ function pitchMarkingsTexture(): THREE.Texture {
   const m = 14
   ctx.strokeRect(m, m, w - m * 2, h - m * 2)
   ctx.beginPath()
-  ctx.moveTo(w / 2, m)
-  ctx.lineTo(w / 2, h - m)
+  ctx.moveTo(m, h / 2)
+  ctx.lineTo(w - m, h / 2)
   ctx.stroke()
   ctx.beginPath()
-  ctx.arc(w / 2, h / 2, h * 0.16, 0, Math.PI * 2)
+  ctx.arc(w / 2, h / 2, w * 0.16, 0, Math.PI * 2)
   ctx.stroke()
   ctx.beginPath()
   ctx.arc(w / 2, h / 2, 3, 0, Math.PI * 2)
   ctx.fillStyle = 'rgba(255,255,255,0.92)'
   ctx.fill()
 
-  const boxW = w * 0.09
-  const boxH = h * 0.56
-  const goalW = w * 0.035
-  const goalH = h * 0.28
+  const boxH = h * 0.09
+  const boxW = w * 0.56
+  const goalH = h * 0.035
+  const goalW = w * 0.28
   for (const side of [0, 1]) {
-    const x = side === 0 ? m : w - m - boxW
-    ctx.strokeRect(x, h / 2 - boxH / 2, boxW, boxH)
-    const gx = side === 0 ? m : w - m - goalW
-    ctx.strokeRect(gx, h / 2 - goalH / 2, goalW, goalH)
+    const y = side === 0 ? m : h - m - boxH
+    ctx.strokeRect(w / 2 - boxW / 2, y, boxW, boxH)
+    const gy = side === 0 ? m : h - m - goalH
+    ctx.strokeRect(w / 2 - goalW / 2, gy, goalW, goalH)
     ctx.beginPath()
-    ctx.arc(side === 0 ? m + boxW : w - m - boxW, h / 2, h * 0.1, side === 0 ? -0.6 : Math.PI - 0.6, side === 0 ? 0.6 : Math.PI + 0.6)
+    const centerAngle = side === 0 ? Math.PI / 2 : Math.PI * 1.5
+    ctx.arc(w / 2, side === 0 ? m + boxH : h - m - boxH, w * 0.1, centerAngle - 0.6, centerAngle + 0.6)
     ctx.stroke()
   }
 
